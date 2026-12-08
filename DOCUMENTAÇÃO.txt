@@ -1,0 +1,842 @@
+A ideia é você entender não apenas o que cada comando faz, mas também por que ele está sendo utilizado.
+1. Criando o array de oficinas
+let oficinas = [
+  {
+    id: 1,
+    nome: "Introdução à impressão 3D",
+    categoria: "Tecnologia",
+    vagas: 12,
+    data: "2026-12-08",
+    turno: "Manhã",
+    cargaHoraria: 4,
+    descricao: "Prepare um modelo simples para impressão.",
+  },
+  {
+    id: 2,
+    nome: "Prototipagem de interfaces",
+    categoria: "Design",
+    vagas: 18,
+    data: "2026-12-10",
+    turno: "Noite",
+    cargaHoraria: 3,
+    descricao: "Esboce as telas de um aplicativo.",
+  },
+];
+
+
+O que está acontecendo?
+- let oficinas: cria uma variável chamada oficinas.
+- =: atribui um valor à variável.
+- []: representa um array, ou seja, uma lista de informações.
+- {}: representa um objeto.
+- id: identifica cada oficina com um número único.
+- nome: guarda o nome da oficina.
+- categoria: guarda a categoria.
+- vagas: guarda a quantidade de vagas.
+- data: guarda a data da oficina.
+- turno: guarda o período em que acontecerá.
+- cargaHoraria: guarda a quantidade de horas.
+- descricao: guarda uma descrição opcional.
+Por que usamos objetos dentro de um array?
+
+Porque cada oficina possui várias informações. Em vez de criar uma variável para cada informação, agrupamos tudo em um objeto.
+
+Por exemplo:
+{
+  id: 1,
+  nome: "Introdução à impressão 3D",
+  vagas: 12
+}
+
+
+Assim, conseguimos acessar informações específicas usando:
+oficinas[0].nome
+
+
+Isso retorna o nome da primeira oficina.
+
+2. Capturando os elementos do HTML
+const campoNome = document.getElementById("nome");
+const campoCategoria = document.getElementById("categoria");
+const campoVagas = document.getElementById("vagas");
+const campoData = document.getElementById("data");
+const campoTurno = document.getElementById("turno");
+const campoCargaHoraria = document.getElementById("carga-horaria");
+const campoDescricao = document.getElementById("descricao");
+
+const botaoCadastrar = document.getElementById("botao-cadastrar");
+const botaoCancelar = document.getElementById("botao-cancelar");
+const listaOficinas = document.getElementById("lista-oficinas");
+const modeloOficina = document.getElementById("modelo-oficina");
+const mensagem = document.getElementById("mensagem");
+
+
+O que significa document.getElementById()?
+
+É um comando JavaScript que procura um elemento dentro do HTML pelo seu ID.
+
+Por exemplo:
+document.getElementById("nome");
+
+
+Procura no HTML um elemento que tenha:
+id="nome"
+
+
+O resultado é guardado dentro da variável.
+- const: cria uma variável cujo valor não poderá ser atribuído novamente.
+- document: representa a página HTML.
+- getElementById: procura um elemento pelo ID.
+- "nome": é o ID que queremos encontrar.
+Por que fazemos isso?
+
+Para que o JavaScript consiga acessar os campos do formulário, os botões e o espaço onde os cards serão apresentados.
+
+3. Controlando o modo de edição
+let idEmEdicao = null;
+
+
+Essa variável controla se estamos cadastrando uma oficina nova ou editando uma já existente.
+- let: permite alterar o valor da variável.
+- idEmEdicao: nome da variável.
+- null: significa que ela não possui nenhum valor definido.
+Quando o valor é null, estamos no modo de cadastro.
+
+Quando recebe um número, significa que estamos editando uma oficina com aquele ID.
+
+Exemplo:
+idEmEdicao = 2;
+
+
+Isso significa que estamos editando a oficina de ID 2.
+
+4. Função para mostrar mensagens
+function mostrarMensagem(texto) {
+  mensagem.textContent = texto;
+}
+
+
+Essa função serve para apresentar mensagens na página.
+- function: cria uma função.
+- mostrarMensagem: nome da função.
+- (texto): recebe uma informação que será apresentada.
+- {}: delimitam o conteúdo da função.
+- mensagem.textContent: altera o texto de um elemento HTML.
+- =: coloca o novo texto no elemento.
+Exemplo:
+mostrarMensagem("Oficina cadastrada com sucesso!");
+
+
+Quando essa função é chamada, a mensagem aparece no elemento HTML que guardamos na variável mensagem.
+
+5. Função para limpar o formulário
+function limparFormulario() {
+  campoNome.value = "";
+  campoCategoria.value = "";
+  campoVagas.value = "";
+  campoData.value = "";
+  campoTurno.value = "";
+  campoCargaHoraria.value = "";
+  campoDescricao.value = "";
+
+  idEmEdicao = null;
+  botaoCadastrar.textContent = "Cadastrar oficina";
+  botaoCancelar.hidden = true;
+}
+
+
+Essa função limpa todos os campos do formulário.
+
+Vamos entender:
+- function limparFormulario(): cria a função.
+- campoNome.value = "": deixa o campo do nome vazio.
+- campoCategoria.value = "": limpa a categoria.
+- campoVagas.value = "": limpa as vagas.
+- campoData.value = "": limpa a data.
+- campoTurno.value = "": limpa o turno.
+- campoCargaHoraria.value = "": limpa a carga horária.
+- campoDescricao.value = "": limpa a descrição.
+Depois:
+idEmEdicao = null;
+
+
+Retorna ao modo de cadastro.
+botaoCadastrar.textContent = "Cadastrar oficina";
+
+
+Altera o texto do botão para indicar que estamos cadastrando uma nova oficina.
+botaoCancelar.hidden = true;
+
+
+Esconde o botão de cancelar edição.
+
+Quando essa função é utilizada?
+
+Depois de cadastrar, depois de salvar uma edição ou quando o usuário cancela uma edição.
+
+6. Formatando a data
+function formatarData(data) {
+  const partes = data.split("-");
+  return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+Essa função transforma a data para o formato brasileiro.
+
+Por exemplo:
+
+2026-12-08 vira 08/12/2026.
+
+Entendendo os comandos:
+const partes = data.split("-");
+
+
+- const partes: cria uma variável chamada partes.
+- data.split("-"): divide a data toda vez que encontra um hífen.
+Assim, a data fica dividida em três partes:
+["2026", "12", "08"]
+
+
+Depois:
+return `${partes[2]}/${partes[1]}/${partes[0]}`;
+
+
+- return: devolve um resultado da função.
+- ${}: permite colocar valores de variáveis dentro de um texto.
+- partes[2]: pega o dia.
+- partes[1]: pega o mês.
+- partes[0]: pega o ano.
+O resultado será 08/12/2026.
+
+7. Função para listar as oficinas
+Essa é uma das partes mais importantes do código.
+function listarOficinas() {
+  listaOficinas.innerHTML = "";
+
+  oficinas.forEach(function (oficina) {
+    const card = modeloOficina.content.cloneNode(true);
+
+    card.querySelector(".categoria").textContent = oficina.categoria;
+    card.querySelector(".nome").textContent = oficina.nome;
+
+    card.querySelector(".detalhes").textContent =
+      `Data: ${formatarData(oficina.data)} | Turno: ${oficina.turno}`;
+
+    card.querySelector(".capacidade").textContent =
+      `Vagas: ${oficina.vagas} | Carga horária: ${oficina.cargaHoraria} horas`;
+
+    const descricao = card.querySelector(".descricao");
+    descricao.textContent = oficina.descricao;
+    descricao.hidden = oficina.descricao === "";
+
+    card.querySelector(".editar").addEventListener("click", function () {
+      editarOficina(oficina.id);
+    });
+
+    card.querySelector(".excluir").addEventListener("click", function () {
+      excluirOficina(oficina.id);
+    });
+
+    listaOficinas.appendChild(card);
+  });
+}
+
+
+Vamos por partes.
+
+Primeira linha:
+listaOficinas.innerHTML = "";
+
+
+Apaga o conteúdo que estava dentro da área de listagem.
+
+Isso é importante porque, quando cadastramos ou excluímos uma oficina, precisamos atualizar os cards sem deixar cópias antigas.
+
+Segunda parte:
+oficinas.forEach(function (oficina) {
+
+
+- forEach: percorre todos os elementos de um array.
+- function (oficina): recebe cada oficina durante a repetição.
+Imagine que temos três oficinas. O forEach vai passar por cada uma delas.
+
+Criando o card:
+const card = modeloOficina.content.cloneNode(true);
+
+
+- const card: cria uma variável para guardar o card.
+- modeloOficina: representa o modelo de card que está no HTML.
+- .content: acessa o conteúdo do modelo.
+- .cloneNode(true): cria uma cópia completa do modelo, incluindo seus elementos internos.
+Preenchendo as informações:
+card.querySelector(".categoria").textContent = oficina.categoria;
+
+
+Procura dentro do card o elemento que possui a classe categoria e coloca nele a categoria da oficina.
+
+O mesmo acontece nas próximas linhas:
+card.querySelector(".nome").textContent = oficina.nome;
+
+
+Coloca o nome da oficina.
+card.querySelector(".detalhes").textContent =
+  `Data: ${formatarData(oficina.data)} | Turno: ${oficina.turno}`;
+
+
+Mostra a data formatada e o turno.
+card.querySelector(".capacidade").textContent =
+  `Vagas: ${oficina.vagas} | Carga horária: ${oficina.cargaHoraria} horas`;
+
+
+Mostra a quantidade de vagas e a carga horária.
+
+Exibindo a descrição:
+const descricao = card.querySelector(".descricao");
+descricao.textContent = oficina.descricao;
+descricao.hidden = oficina.descricao === "";
+
+
+Primeiro, encontramos o elemento da descrição.
+
+Depois, colocamos nele o texto cadastrado.
+
+A última linha verifica se a descrição está vazia. Se estiver, ela será escondida.
+
+Configurando o botão Editar:
+card.querySelector(".editar").addEventListener("click", function () {
+  editarOficina(oficina.id);
+});
+
+
+- querySelector(".editar"): encontra o botão Editar.
+- addEventListener: adiciona um evento.
+- "click": determina que o evento acontecerá quando houver um clique.
+- editarOficina(oficina.id): chama a função de edição passando o ID da oficina.
+Configurando o botão Excluir:
+card.querySelector(".excluir").addEventListener("click", function () {
+  excluirOficina(oficina.id);
+});
+
+
+Funciona da mesma maneira, mas chama a função de exclusão.
+
+Finalizando:
+listaOficinas.appendChild(card);
+
+
+Adiciona o card criado dentro da área de listagem do HTML.
+
+Assim, cada oficina do array ganha seu próprio card.
+
+8. Validando o formulário
+function validarFormulario() {
+  if (
+    campoNome.value.trim() === "" ||
+    campoCategoria.value === "" ||
+    campoData.value === "" ||
+    campoTurno.value === "" ||
+    campoVagas.value === "" ||
+    campoCargaHoraria.value === ""
+  ) {
+    mostrarMensagem("Preencha todos os campos obrigatórios.");
+    return false;
+  }
+
+  const vagas = Number(campoVagas.value);
+  const cargaHoraria = Number(campoCargaHoraria.value);
+
+  if (!Number.isInteger(vagas) || vagas <= 0) {
+    mostrarMensagem("O número de vagas deve ser um inteiro maior que zero.");
+    return false;
+  }
+
+  if (!Number.isInteger(cargaHoraria) || cargaHoraria <= 0) {
+    mostrarMensagem("A carga horária deve ser um inteiro maior que zero.");
+    return false;
+  }
+
+  return true;
+}
+
+
+Essa função impede que sejam cadastradas oficinas com informações inválidas.
+
+Verificando campos obrigatórios:
+if (
+  campoNome.value.trim() === "" ||
+  campoCategoria.value === "" ||
+  campoData.value === "" ||
+  campoTurno.value === "" ||
+  campoVagas.value === "" ||
+  campoCargaHoraria.value === ""
+)
+
+
+- if: cria uma condição.
+- .value: pega o valor preenchido no campo.
+- .trim(): remove espaços desnecessários do começo e do final do texto.
+- === "": verifica se o campo está vazio.
+- ||: significa OU.
+Ou seja, se qualquer um dos campos obrigatórios estiver vazio, a condição será verdadeira.
+mostrarMensagem("Preencha todos os campos obrigatórios.");
+return false;
+
+
+Mostra uma mensagem e informa que a validação não passou.
+
+Convertendo os números:
+const vagas = Number(campoVagas.value);
+const cargaHoraria = Number(campoCargaHoraria.value);
+
+
+O Number() transforma o valor em número.
+
+Isso é necessário porque os valores dos campos HTML normalmente são recebidos como texto.
+
+Validando as vagas:
+if (!Number.isInteger(vagas) || vagas <= 0)
+
+
+- Number.isInteger(): verifica se o valor é um número inteiro.
+- !: significa NÃO.
+- ||: significa OU.
+- vagas <= 0: verifica se as vagas são menores ou iguais a zero.
+Portanto, se as vagas não forem inteiras ou forem menores ou iguais a zero, o cadastro será impedido.
+
+A mesma lógica é aplicada à carga horária.
+
+Finalizando:
+return true;
+
+
+Se todas as verificações forem aprovadas, a função retorna true, permitindo continuar.
+
+9. Pegando os dados do formulário
+function pegarDadosFormulario() {
+  return {
+    nome: campoNome.value.trim(),
+    categoria: campoCategoria.value,
+    data: campoData.value,
+    turno: campoTurno.value,
+    vagas: Number(campoVagas.value),
+    cargaHoraria: Number(campoCargaHoraria.value),
+    descricao: campoDescricao.value.trim(),
+  };
+}
+
+
+Essa função reúne todas as informações preenchidas e devolve um objeto.
+
+Por exemplo, se o usuário preencher:
+- Nome: Introdução à impressão 3D
+- Categoria: Tecnologia
+- Vagas: 12
+- Data: 08/12/2026
+- Turno: Manhã
+- Carga horária: 4
+A função retorna um objeto com esses dados.
+
+Por que usamos return?
+
+Porque precisamos entregar essas informações para outra função, que será responsável por cadastrar ou atualizar a oficina.
+
+Observe que usamos Number() nas vagas e na carga horária para garantir que sejam armazenadas como números, e não como textos.
+
+10. Função para cadastrar e atualizar oficinas
+function salvarOficina() {
+  mensagem.textContent = "";
+
+  if (!validarFormulario()) {
+    return;
+  }
+
+  const dados = pegarDadosFormulario();
+
+  if (idEmEdicao === null) {
+    let novoId = 1;
+
+    oficinas.forEach(function (oficina) {
+      if (oficina.id >= novoId) {
+        novoId = oficina.id + 1;
+      }
+    });
+
+    dados.id = novoId;
+    oficinas.push(dados);
+    mostrarMensagem("Oficina cadastrada com sucesso!");
+  } else {
+    const indice = oficinas.findIndex(function (oficina) {
+      return oficina.id === idEmEdicao;
+    });
+
+    if (indice !== -1) {
+      dados.id = idEmEdicao;
+      oficinas[indice] = dados;
+      mostrarMensagem("Oficina atualizada com sucesso!");
+    }
+  }
+
+  listarOficinas();
+  limparFormulario();
+}
+
+
+Essa função é responsável por duas operações: cadastrar uma oficina nova ou salvar as alterações de uma oficina existente.
+
+Primeira parte:
+mensagem.textContent = "";
+
+
+Limpa qualquer mensagem anterior.
+if (!validarFormulario()) {
+  return;
+}
+
+
+Verifica se os campos estão corretos.
+- validarFormulario(): chama a função de validação.
+- !: significa NÃO.
+- return: interrompe a função.
+Se a validação falhar, o código não continua.
+
+Pegando os dados:
+const dados = pegarDadosFormulario();
+
+
+Chama a função anterior e guarda todas as informações preenchidas na variável dados.
+
+Verificando se é cadastro ou edição:
+if (idEmEdicao === null) {
+
+
+Se o ID em edição for null, significa que estamos cadastrando uma nova oficina.
+
+Gerando um ID único:
+let novoId = 1;
+
+
+Começamos a procurar um número disponível a partir de 1.
+oficinas.forEach(function (oficina) {
+
+
+Percorre todas as oficinas existentes.
+if (oficina.id >= novoId) {
+  novoId = oficina.id + 1;
+}
+
+
+Verifica se o ID da oficina atual é maior ou igual ao número que estamos considerando.
+
+Se for, o próximo ID será um número acima dele.
+
+Exemplo:
+
+Se temos os IDs 1 e 2, o próximo será 3.
+
+Adicionando a oficina:
+dados.id = novoId;
+
+
+Adiciona o ID ao objeto que pegamos do formulário.
+oficinas.push(dados);
+
+
+O método push() adiciona um novo elemento ao final do array.
+mostrarMensagem("Oficina cadastrada com sucesso!");
+
+
+Mostra a confirmação do cadastro.
+
+Agora, a parte da edição:
+} else {
+
+
+O else é executado quando não estamos cadastrando, ou seja, quando estamos editando uma oficina.
+const indice = oficinas.findIndex(function (oficina) {
+  return oficina.id === idEmEdicao;
+});
+
+
+- findIndex(): procura a posição de um elemento dentro do array.
+- function (oficina): verifica cada oficina.
+- return: devolve o resultado da comparação.
+- ===: compara se os dois valores são iguais.
+Por exemplo, se estamos editando a oficina de ID 2, a função procura em qual posição do array ela está.
+if (indice !== -1) {
+
+
+Verifica se a oficina foi encontrada.
+
+O número -1 significa que nenhum elemento correspondente foi encontrado.
+dados.id = idEmEdicao;
+
+
+Mantém o ID original da oficina.
+
+Isso é importante porque editar uma oficina não significa criar uma oficina nova.
+oficinas[indice] = dados;
+
+
+Substitui o objeto antigo pelo novo, na mesma posição do array.
+mostrarMensagem("Oficina atualizada com sucesso!");
+
+
+Mostra a confirmação da edição.
+
+Final da função:
+listarOficinas();
+limparFormulario();
+
+
+A primeira linha atualiza os cards.
+
+A segunda limpa o formulário.
+
+Assim, tanto depois de cadastrar quanto depois de editar, a página é atualizada.
+
+11. Função para editar uma oficina
+function editarOficina(id) {
+  const oficina = oficinas.find(function (item) {
+    return item.id === id;
+  });
+
+  if (oficina === undefined) {
+    mostrarMensagem("Oficina não encontrada.");
+    return;
+  }
+
+  campoNome.value = oficina.nome;
+  campoCategoria.value = oficina.categoria;
+  campoVagas.value = oficina.vagas;
+  campoData.value = oficina.data;
+  campoTurno.value = oficina.turno;
+  campoCargaHoraria.value = oficina.cargaHoraria;
+  campoDescricao.value = oficina.descricao;
+
+  idEmEdicao = oficina.id;
+  botaoCadastrar.textContent = "Salvar alterações";
+  botaoCancelar.hidden = false;
+  mostrarMensagem("Editando oficina. Faça as alterações e salve.");
+}
+
+
+Essa função é executada quando clicamos no botão Editar de algum card.
+
+Encontrando a oficina:
+const oficina = oficinas.find(function (item) {
+  return item.id === id;
+});
+
+
+- find(): procura um elemento dentro do array.
+- item: representa cada oficina analisada.
+- item.id === id: verifica se o ID corresponde ao que estamos procurando.
+Diferentemente de findIndex(), o find() retorna o próprio objeto encontrado, e não sua posição.
+
+Verificando se encontrou:
+if (oficina === undefined) {
+  mostrarMensagem("Oficina não encontrada.");
+  return;
+}
+
+
+Se a oficina não existir, mostra uma mensagem e interrompe a função.
+
+Carregando os dados:
+campoNome.value = oficina.nome;
+campoCategoria.value = oficina.categoria;
+campoVagas.value = oficina.vagas;
+campoData.value = oficina.data;
+campoTurno.value = oficina.turno;
+campoCargaHoraria.value = oficina.cargaHoraria;
+campoDescricao.value = oficina.descricao;
+
+
+Cada linha coloca uma informação da oficina dentro do campo correspondente do formulário.
+
+Assim, o usuário não precisa preencher tudo novamente.
+
+Ativando o modo de edição:
+idEmEdicao = oficina.id;
+
+
+Guarda o ID da oficina que está sendo editada.
+botaoCadastrar.textContent = "Salvar alterações";
+
+
+Muda o texto do botão para deixar claro que estamos editando.
+botaoCancelar.hidden = false;
+
+
+Mostra o botão de cancelar.
+mostrarMensagem("Editando oficina. Faça as alterações e salve.");
+
+
+Informa ao usuário que a edição foi iniciada.
+
+12. Função para excluir oficinas
+function excluirOficina(id) {
+  const confirmar = confirm("Tem certeza de que deseja excluir esta oficina?");
+
+  if (confirmar) {
+    oficinas = oficinas.filter(function (oficina) {
+      return oficina.id !== id;
+    });
+
+    if (idEmEdicao === id) {
+      limparFormulario();
+    }
+
+    listarOficinas();
+    mostrarMensagem("Oficina excluída com sucesso.");
+  }
+}
+
+
+Essa função remove uma oficina específica do array.
+
+Solicitando confirmação:
+const confirmar = confirm("Tem certeza de que deseja excluir esta oficina?");
+
+
+O confirm() abre uma pequena janela no navegador com as opções OK e Cancelar.
+- Se o usuário clicar em OK, o resultado será true.
+- Se clicar em Cancelar, o resultado será false.
+Verificando a confirmação:
+if (confirmar) {
+
+
+Só executa a exclusão se o usuário confirmar.
+
+Removendo a oficina:
+oficinas = oficinas.filter(function (oficina) {
+  return oficina.id !== id;
+});
+
+
+Essa é uma das linhas mais importantes.
+- filter(): cria um novo array contendo os elementos que passaram por uma condição.
+- oficina.id: pega o ID de cada oficina.
+- !==: significa diferente de.
+- id: é o ID da oficina que queremos excluir.
+Exemplo:
+
+Se temos:
+[
+  { id: 1, nome: "Impressão 3D" },
+  { id: 2, nome: "Prototipagem" }
+]
+
+
+E excluímos o ID 1, o novo array terá apenas:
+[
+  { id: 2, nome: "Prototipagem" }
+]
+
+
+Verificando se a oficina estava em edição:
+if (idEmEdicao === id) {
+  limparFormulario();
+}
+
+
+Se a oficina excluída também estava aberta no formulário de edição, limpamos o formulário para não continuar editando um registro que já não existe.
+
+Atualizando a página:
+listarOficinas();
+mostrarMensagem("Oficina excluída com sucesso.");
+
+
+A primeira linha atualiza os cards.
+
+A segunda informa que a exclusão foi realizada.
+
+13. Configurando os eventos dos botões
+botaoCadastrar.addEventListener("click", salvarOficina);
+
+
+Essa linha faz o botão de cadastro executar a função salvarOficina() quando recebe um clique.
+botaoCancelar.addEventListener("click", function () {
+  limparFormulario();
+  mostrarMensagem("Edição cancelada.");
+});
+
+
+Quando o usuário clica em cancelar:
+1. O formulário é limpo.
+2. O modo de edição é encerrado.
+3. Uma mensagem informa que a edição foi cancelada.
+Perceba que não usamos salvarOficina() nesse caso. Portanto, as alterações feitas no formulário não são aplicadas ao array.
+
+14. Exibindo as oficinas quando a página abre
+listarOficinas();
+
+
+Essa é a última linha do código.
+
+Ela chama a função responsável por montar os cards.
+
+Sem essa linha, as oficinas já existentes no array não seriam exibidas automaticamente quando a página fosse aberta.
+
+Por isso, ela é essencial para o funcionamento da listagem inicial.
+
+15. Resumo de todos os comandos utilizados
+Esta tabela serve como uma pequena cola para estudar o código.
+
+| Comando | Para que serve |
+|---|---|
+| let | Cria uma variável que pode mudar. |
+| const | Cria uma variável que não pode receber outra atribuição. |
+| function | Cria uma função. |
+| if | Verifica uma condição. |
+| else | Executa algo quando a condição anterior não é verdadeira. |
+| return | Retorna um resultado ou interrompe uma função. |
+| forEach() | Percorre todos os elementos de um array. |
+| push() | Adiciona um elemento ao array. |
+| find() | Procura um elemento no array. |
+| findIndex() | Procura a posição de um elemento no array. |
+| filter() | Filtra elementos de um array. |
+| Number() | Converte um valor em número. |
+| Number.isInteger() | Verifica se um número é inteiro. |
+| document.getElementById() | Busca um elemento HTML pelo ID. |
+| querySelector() | Busca um elemento HTML pelo seletor. |
+| addEventListener() | Detecta eventos, como cliques. |
+| textContent | Altera ou acessa um texto. |
+| value | Acessa ou altera o valor de um campo. |
+| confirm() | Solicita confirmação do usuário. |
+| null | Representa ausência de valor. |
+| === | Compara valores e seus tipos. |
+| !== | Verifica se dois valores são diferentes. |
+| || | Significa OU. |
+| ! | Significa NÃO. |
+16. Como tudo funciona junto?
+O funcionamento geral do sistema pode ser entendido assim:
+1. Página é aberta
+
+O array contém duas oficinas de exemplo.
+
+
+2. listarOficinas()
+
+Cria e apresenta os cards.
+
+
+3. Usuário escolhe uma operação
+
+Cadastrar, editar ou excluir.
+
+
+Cadastrar
+push()
+
+Editar
+Substitui objeto
+
+Excluir
+filter()
+
+
+
+4. listarOficinas() novamente
+
+Atualiza os cards com as informações atuais do array.
